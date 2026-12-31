@@ -47,7 +47,7 @@ export function DataTable<T>({
               <th
                 key={column.header}
                 scope="col"
-                className={`px-4 py-3 text-start ${column.className ?? ""}`}
+                className={`px-4 py-3 ${column.className?.includes("text-end") ? "text-end" : "text-start"} ${column.className ?? ""}`}
               >
                 {column.header}
               </th>
