@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 
 import {
   useGetAdminProductImagesQuery,
@@ -281,11 +282,14 @@ export function ProductImagesAdmin({
               className="overflow-hidden rounded-lg border border-[#E8D8C3]"
               key={image.id}
             >
-              <div className="aspect-square bg-[#F8F4ED]">
-                <img
+              <div className="relative aspect-square bg-[#F8F4ED]">
+                <Image
                   alt={image.altText ?? "Product image"}
-                  className="h-full w-full object-contain"
+                  className="object-contain"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   src={image.url}
+                  unoptimized
                 />
               </div>
 

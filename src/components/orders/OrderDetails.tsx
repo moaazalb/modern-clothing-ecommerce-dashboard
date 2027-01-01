@@ -12,10 +12,6 @@ import {
   useGetAdminOrderByIdQuery,
   useShipAdminOrderMutation,
 } from "@/features/orders/api/adminOrdersApi";
-import type {
-  AdminOrderDetail,
-  OrderStatus,
-} from "@/features/orders/types/adminOrders.types";
 import { getApiErrorMessage } from "@/lib/api/getApiErrorMessage";
 import {
   formatOrderDate,
