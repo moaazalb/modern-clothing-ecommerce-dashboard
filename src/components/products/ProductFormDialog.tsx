@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import {
   useCreateAdminProductMutation,
@@ -91,6 +91,25 @@ export function ProductFormDialog({
   product,
   onOpenChange,
 }: ProductFormDialogProps) {
+  if (!open) {
+    return null;
+  }
+
+  return (
+    <ProductForm
+      key={product?.id ?? "new-product"}
+      product={product}
+      onOpenChange={onOpenChange}
+    />
+  );
+}
+
+interface ProductFormProps {
+  product: AdminProduct | null;
+  onOpenChange: (open: boolean) => void;
+}
+
+function ProductForm({ product, onOpenChange }: ProductFormProps) {
   const [form, setForm] = useState<ProductFormState>(() =>
     getInitialForm(product),
   );
@@ -113,16 +132,6 @@ export function ProductFormDialog({
 
   const isEditing = Boolean(product);
   const isLoading = createState.isLoading || updateState.isLoading;
-
-  /**
-   * Synchronizes form values when the dialog opens or the selected product changes.
-   */
-  useEffect(() => {
-    if (open) {
-      setForm(getInitialForm(product));
-      setErrorMessage(null);
-    }
-  }, [open, product]);
 
   /**
    * Updates a single form field.
@@ -203,10 +212,6 @@ export function ProductFormDialog({
       "The product could not be saved. Check the data and ensure that no slug has been previously used."
       );
     }
-  }
-
-  if (!open) {
-    return null;
   }
 
   return (
